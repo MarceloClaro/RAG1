@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+dist/
+build/
+
+# VS Code
+.vscode/*.log
+
+# Data and indices
+data/index/
+data/processed/
+
+# Env
+.env

@@ -1,0 +1,2 @@
+question,ground_truth
+"O que é o projeto RAG deste repositório?","Projeto RAG com ingestão de documentos, índice FAISS e respostas com contexto."

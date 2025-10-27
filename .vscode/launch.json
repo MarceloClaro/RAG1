@@ -1,0 +1,18 @@
+{
+    "$schema": "vscode://schemas/launch",
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "RAG: Query",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/query_entry.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--question",
+                "O que está no corpus?"
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

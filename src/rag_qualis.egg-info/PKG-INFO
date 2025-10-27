@@ -1,0 +1,125 @@
+Metadata-Version: 2.4
+Name: rag-qualis
+Version: 0.1.0
+Summary: Projeto RAG com rigor metodológico (Qualis A1) e execução local/Windows
+Author-email: Autor <replace-me@example.com>
+License: MIT
+Keywords: RAG,IR,LLM,evaluation,FAISS,Windows
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: Microsoft :: Windows
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: pydantic-settings<3,>=2.4
+Requires-Dist: python-dotenv<2,>=1.0
+Requires-Dist: rich<14,>=13.7
+Requires-Dist: numpy<3,>=1.26
+Requires-Dist: pandas<3,>=2.2
+Requires-Dist: tiktoken<1,>=0.7
+Requires-Dist: sentence-transformers<3,>=2.7
+Requires-Dist: faiss-cpu<2,>=1.8.0.post1
+Requires-Dist: pypdf<6,>=5
+Requires-Dist: openai<2,>=1.52
+Requires-Dist: pytest<9,>=8
+Requires-Dist: ruff<1,>=0.6
+Requires-Dist: black<25,>=24
+Provides-Extra: eval
+Requires-Dist: ragas<0.2,>=0.1.10; extra == "eval"
+Provides-Extra: ollama
+Requires-Dist: ollama<1,>=0.3; extra == "ollama"
+Provides-Extra: azure
+Requires-Dist: azure-core<2,>=1; extra == "azure"
+Requires-Dist: openai<2,>=1.52; extra == "azure"
+
+# RAG Qualis A1 (Windows-first)
+
+Sistema Retrieval-Augmented Generation (RAG) com rigor metodológico, projetado para execução local em Windows/PowerShell e integração opcional a provedores (OpenAI/Azure/Ollama).
+
+ 
+## Objetivos
+
+- Ingestão de documentos (PDF, TXT, MD), chunking e indexação vetorial (FAISS)
+- Recuperação + Geração com rastreabilidade (docs citados, latência, custo estimado)
+- Avaliação com RAGAS (quando disponível) e métricas locais de fallback
+- Protocolo experimental (Qualis A1): métricas, ablações e reprodutibilidade
+
+ 
+## Estrutura
+
+- `src/rag_qualis`: código-fonte (config, ingest, retriever, pipeline, eval, utils)
+- `data/`: `raw/` documentos brutos, `index/` índices, `eval/` datasets de avaliação
+- `scripts/`: automações PowerShell para Windows (setup, ingest, query, eval, test, lint)
+- `tests/`: testes unitários (executam offline com LLM dummy)
+- `docs/`: metodologia e protocolo experimental
+
+ 
+## Requisitos
+
+- Windows com PowerShell 5.1+ (ou PowerShell 7)
+- Python 3.10+
+
+ 
+## Como começar
+
+1. Configurar venv e instalar dependências
+
+```powershell
+# Windows PowerShell
+py -3.10 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -U pip; pip install -e .
+# (opcionais)
+# pip install -e .[eval]
+# pip install -e .[ollama]
+# pip install -e .[azure]
+```
+
+ 
+ 
+1. Adicionar dados e indexar
+
+```powershell
+# Coloque seus PDFs/TXT/MD em data/raw
+./scripts/ingest.ps1
+```
+
+ 
+ 
+1. Perguntar
+
+```powershell
+./scripts/query.ps1 -Question "O que está no corpus?"
+```
+
+ 
+ 
+1. Avaliar (exemplo)
+
+```powershell
+./scripts/eval.ps1
+```
+
+## Variáveis de ambiente (.env)
+
+Copie `.env.example` para `.env` e ajuste conforme necessário.
+
+- OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, AZURE_OPENAI_DEPLOYMENT
+- LLM_PROVIDER: openai | azure | ollama | dummy
+- EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+- INDEX_DIR: data/index/faiss
+
+## Metodologia (Qualis A1)
+
+Ver `docs/methodology.md` para: desenho experimental, métricas (faithfulness, relevância, precisão/recall de contexto), custo e latência, ablações (k, chunk size/overlap, rerank on/off), checklist de reprodutibilidade.
+
+## Testes e Qualidade
+
+```powershell
+./scripts/test.ps1
+./scripts/lint.ps1
+./scripts/format.ps1
+```
+
+ 
+## Licença
+
+MIT

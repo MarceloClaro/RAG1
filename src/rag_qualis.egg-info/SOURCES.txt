@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/rag_qualis/__init__.py
+src/rag_qualis/config.py
+src/rag_qualis/eval.py
+src/rag_qualis/ingest.py
+src/rag_qualis/pipeline.py
+src/rag_qualis/retriever.py
+src/rag_qualis/utils.py
+src/rag_qualis.egg-info/PKG-INFO
+src/rag_qualis.egg-info/SOURCES.txt
+src/rag_qualis.egg-info/dependency_links.txt
+src/rag_qualis.egg-info/requires.txt
+src/rag_qualis.egg-info/top_level.txt
+tests/test_pipeline.py
+tests/test_retriever.py
